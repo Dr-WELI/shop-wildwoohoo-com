@@ -20,30 +20,34 @@
    ========================================================================== */
 
 /* =============================================================================
-   LIGHT THEME (2026-06-14, WELI) - the shop is a SELLING surface, not a brand
-   mood piece: light, airy, Tesla-style. Dark text on near-white, green as a
-   restrained accent. This overrides the dark tokens from wwh-brand-tokens.css
-   for the shop only (shop.css loads after the tokens file, so these win).
+   PREMIUM LIGHT (2026-08-04, WELI) - the shop STAYS light + airy (Tesla-style
+   selling surface, WELI's 2026-06-14 ruling), lifted onto the current premium
+   brand: warm cream + ink, GOLD as the premium through-line (links, CTAs, key
+   numbers), with a colour-coded accent per category. Replaces the earlier cyan-
+   link + coral-CTA light theme (cyan reads cheap as text; coral was dropped on
+   the main site). This overrides the dark tokens from wwh-brand-tokens.css for
+   the shop only (shop.css loads after the tokens file, so these win).
    ========================================================================== */
 :root {
-  --wwh-bg:           #FFFFFF;   /* page background */
-  --wwh-bg-soft:      #F6F5F1;   /* cards, footer, status, buy panel */
-  --wwh-surface:      #F6F5F1;
-  --wwh-surface-lift: #EFEDE6;
-  --wwh-text:         #1A2420;   /* near-black ink (charcoal-green) */
-  --wwh-text-mute:    #5C6B62;   /* secondary text (sage-grey on cream) */
-  --wwh-text-faint:   #98A09A;   /* hints, disabled */
-  --wwh-divider:      #E6E4DD;   /* hairlines */
-  --wwh-moss:         #9FB4A6;   /* decorative sage-grey (numbers, markers, ghost border) */
-  --wwh-sage-bright:  #1C8A90;   /* accent links/text - cyan-teal, AA on white */
-  --wwh-sage-light:   #FFFFFF;   /* light text that sits on CTA fills / dark fills */
-  --wwh-savanna:      #FF7A4D;   /* primary CTA - coral */
-  --wwh-brand:        #FF7A4D;
-  --wwh-cyan:         #1C8A90;   /* link hover - teal, readable on white */
+  --wwh-bg:           #FCFBF7;   /* warm paper-white page background */
+  --wwh-bg-soft:      #F5F2EA;   /* cream cards, footer, status, buy panel */
+  --wwh-surface:      #F5F2EA;
+  --wwh-surface-lift: #EDE8DB;
+  --wwh-text:         #1A1712;   /* warm near-black ink (pairs with gold) */
+  --wwh-text-mute:    #6B6459;   /* warm secondary text */
+  --wwh-text-faint:   #A69E90;   /* hints, disabled */
+  --wwh-divider:      #E7E1D3;   /* warm hairlines */
+  --wwh-moss:         #A98A2E;   /* decorative antique-gold (markers, combo nums) */
+  --wwh-sage-bright:  #9A6B00;   /* PREMIUM GOLD links/accent text (AA 4.7:1 on cream) */
+  --wwh-sage-light:   #FFFFFF;   /* light text that sits on dark fills */
+  --wwh-savanna:      #E3A81E;   /* PRIMARY CTA gold (ink text sits on it) */
+  --wwh-brand:        #E3A81E;
+  --wwh-cyan:         #7A5400;   /* deeper gold - link hover (darkens on hover) */
   --wwh-cyan-bright:  #5DDFE6;   /* electric cyan from the main site; DARK surfaces only (announce bar) */
-  --wwh-yellow:       #B07F30;   /* amber accent readable on white */
-  --wwh-magenta:      #DC3CAD;   /* music / performance spark - real magenta */
-  --wwh-focus-ring:   #1C8A90;
+  --wwh-yellow:       #B07F30;   /* bronze accent */
+  --wwh-magenta:      #C0328F;   /* magenta pop - section numbers only (AA on cream) */
+  --wwh-focus-ring:   #1C8A90;   /* teal focus ring (stays visible on cream) */
+  --wwh-cta-ink:      #1A1712;   /* ink text that sits on the gold CTA */
 }
 
 /* =============================================================================
@@ -80,11 +84,12 @@
 .shop-offer-float {
   position: fixed; left: 20px; bottom: 20px; z-index: 90;
   padding: 12px 20px;
-  background: var(--wwh-savanna); color: #FFFFFF;
-  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px;
+  background: var(--wwh-savanna); color: var(--wwh-cta-ink);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
   clip-path: var(--wwh-cut-sm);
+  box-shadow: 0 6px 20px rgba(26,23,18,0.16);
 }
-.shop-offer-float:hover { background: #E0633A; }
+.shop-offer-float:hover { background: #C8901A; }
 @media (max-width: 560px) { .shop-offer-float { left: 12px; bottom: 12px; font-size: 12px; padding: 10px 16px; } }
 
 /* ---- Cut-corner aesthetic on filled cards + buttons (fill contrast carries
@@ -419,7 +424,31 @@ strong { font-weight: 600; }
 
 .cat-card-foot .ship { color: var(--wwh-sage-bright); }
 .cat-card-foot .arrow { color: var(--wwh-text-mute); transition: transform 200ms ease; }
-.cat-card:hover .cat-card-foot .arrow { transform: translateX(4px); color: var(--wwh-sage-bright); }
+.cat-card:hover .cat-card-foot .arrow { transform: translateX(4px); color: var(--cat); }
+
+/* =============================================================================
+   CATEGORY COLOUR-CODING (2026-08-04) - one premium accent per catalogue, set
+   via data-cat on the card (and on the category page's main wrapper). The gold
+   stays the site-wide premium through-line; --cat is the coding layer only:
+   a top accent tab, the stamp colour, hover border + arrow. All AA on cream.
+   ========================================================================== */
+.cat-card { --cat: var(--wwh-moss); box-shadow: inset 0 3px 0 var(--cat), 0 1px 2px rgba(26,23,18,0.05); }
+[data-cat="childrens-books"] { --cat: #C0328F; }  /* magenta - play */
+[data-cat="educational"]     { --cat: #1C8A90; }  /* teal - knowledge */
+[data-cat="prints"]          { --cat: #B34E24; }  /* terracotta - art */
+[data-cat="tools"]           { --cat: #2F6B45; }  /* forest - utility */
+[data-cat="wear"]            { --cat: #6B4FA8; }  /* plum - wear */
+.cat-card .cat-card-stamp { color: var(--cat); }
+.cat-card:hover, .cat-card:focus {
+  transform: translateY(-3px);
+  border-color: var(--cat);
+  box-shadow: inset 0 3px 0 var(--cat), 0 12px 30px rgba(26,23,18,0.11);
+}
+/* Category-page hero picks up the same accent when the wrapper carries data-cat */
+.shop-hero[data-cat] .shop-hero-stamp { color: var(--cat); border-color: var(--cat); }
+.shop-hero[data-cat] h1 em { color: var(--cat); }
+[data-cat] .stamp-num,
+[data-cat] .cat-page-accent { color: var(--cat); }
 
 /* Honest availability chip on product cards (states the real state only) */
 .chip {
@@ -887,12 +916,14 @@ a:focus-visible, button:focus-visible {
   padding: 12px 22px;
   border-radius: 999px;
   font-family: 'Syne', sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   background: var(--wwh-savanna);
-  color: var(--wwh-sage-light);
+  color: var(--wwh-cta-ink);
   border: 1px solid var(--wwh-savanna);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
+.buy-btn:hover:not([disabled]) { background: #C8901A; border-color: #C8901A; transform: translateY(-1px); }
 .buy-btn[disabled] {
   background: transparent;
   color: var(--wwh-text-faint);

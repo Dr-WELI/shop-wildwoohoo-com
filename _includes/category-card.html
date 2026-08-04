@@ -9,7 +9,7 @@
     category.card_description  — short paragraph
     category.ship_label        — "First ship · Q4 2026" type string
 {%- endcomment -%}
-<a href="{{ category.url | relative_url }}" class="cat-card">
+<a href="{{ category.url | relative_url }}" class="cat-card" data-cat="{{ category.slug }}">
   <span class="cat-card-stamp">{{ category.card_stamp }}</span>
   <h3>{{ category.title }}</h3>
   <p>{{ category.card_description }}</p>

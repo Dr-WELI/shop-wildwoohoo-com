@@ -4,7 +4,7 @@
 
   Signature: {% include product-card.html product=prod %}
 {%- endcomment -%}
-<a href="{{ include.product.url | relative_url }}" class="cat-card product-card">
+<a href="{{ include.product.url | relative_url }}" class="cat-card product-card" data-cat="{{ include.product.category }}">
   {%- if include.product.breadcrumb %}<span class="cat-card-stamp">{{ include.product.breadcrumb }}</span>{%- endif %}
   <h3>{{ include.product.title }}</h3>
   <p>{{ include.product.lede }}</p>

@@ -19,7 +19,7 @@ layout: default
   Body content: free Markdown / HTML below the front matter.
 {%- endcomment -%}
 
-<section class="shop-hero">
+<section class="shop-hero" data-cat="{{ page.category_slug }}">
   {%- if page.stamp %}<span class="shop-hero-stamp">{{ page.stamp }}</span>{%- endif %}
   <h1>{%- if page.title_prefix -%}{{ page.title_prefix }} <em>{{ page.title_em | default: page.title }}</em>{%- else -%}<em>{{ page.title_em | default: page.title }}</em>{%- endif -%}</h1>
   {%- if page.lede %}
