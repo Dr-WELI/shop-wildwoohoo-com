@@ -166,7 +166,7 @@ strong { font-weight: 600; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(252, 251, 247, 0.85);   /* warm cream tint (matches --wwh-bg) */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--wwh-divider);
@@ -275,7 +275,7 @@ strong { font-weight: 600; }
   right: -8px;
   top: calc(100% + 10px);
   min-width: 220px;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(252, 251, 247, 0.97);   /* warm cream tint (matches --wwh-bg) */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--wwh-divider);
@@ -614,7 +614,7 @@ strong { font-weight: 600; }
   margin-bottom: 8px;
 }
 
-.shop-404 h1 em { color: var(--wwh-yellow); }
+.shop-404 h1 em { color: var(--wwh-sage-bright); }   /* gold through-line (was bronze) */
 
 .shop-404-lede { font-size: 18px; color: var(--wwh-text-mute); margin-bottom: 32px; }
 
