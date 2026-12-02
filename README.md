@@ -10,7 +10,7 @@ Built as a Jekyll site, deployed via GitHub Pages. GitHub Pages auto-builds on p
 
 ## Architecture in one paragraph
 
-Layouts in `_layouts/`, partials in `_includes/`, brand and nav data in `_data/`, categories as a Jekyll collection in `_categories/`, products (when they land) as a Jekyll collection in `_products/`. Update one file, the change propagates to every page. CSS is split between brand tokens (`css/wwh-brand-tokens.css`, a verbatim mirror of the main site) and shop-local styles (`css/shop.css`).
+Layouts in `_layouts/`, partials in `_includes/`, brand and nav data in `_data/`, categories as a Jekyll collection in `_categories/`, products (when they land) as a Jekyll collection in `_products/`. Update one file, the change propagates to every page. CSS is split between brand tokens (`css/tokens.css`, a verbatim copy of wildwoohoo.com `_includes/css/tokens.css`, the brand v5 light look) and shop-local styles (`css/shop.css`, every value read from the tokens). When the main site's tokens change, copy the file again and bump `css_version` in `_data/site.yml`.
 
 ## Repo layout
 
@@ -78,8 +78,8 @@ WildWooHooShop/
 ├── robots.txt
 │
 ├── css/
-│   ├── wwh-brand-tokens.css        verbatim mirror of main site tokens
-│   └── shop.css                    shop-local styles
+│   ├── tokens.css                  verbatim copy of wildwoohoo.com _includes/css/tokens.css
+│   └── shop.css                    shop-local styles, on the tokens
 │
 └── assets/
     └── img/                        favicons, og-shop.png, brand chip; product
@@ -201,7 +201,7 @@ From `~/Studio/CLAUDE.md` and `~/Studio/Websites/CLAUDE.md`:
 | `~/Studio/Strategy-Hub-2026/01_WildWooHoo-Studio/SHOP-PRODUCTS-PIPELINE-PLAN.md` | The full 51KB shop strategy doc |
 | `~/Studio/Industry-Knowledge/immersion/shop/insights.md` | 35 product-page conventions to apply |
 | `~/Studio/Websites/WildWooHooDotCom/brand-kit/README.md` | Brand kit v5 |
-| `~/Studio/Websites/WildWooHooDotCom/wwh-brand-tokens.css` | Canonical palette tokens |
+| `~/Code/Websites/WildWooHooDotCom/_includes/css/tokens.css` | Canonical tokens (brand v5, LIVE-TRUTH section 10) |
 | `~/Studio/Strategy-Hub-2026/01_WildWooHoo-Studio/_LOCKED-DECISIONS-2026-06-04.md` | Locked decisions parent doc |
 | `~/Code/wildwoohoo-shop/README.md` | The Shopify management-layer app (port 3025) |
 | `~/Code/wildwoohoo-books-companion/README.md` | The companion PWA app |

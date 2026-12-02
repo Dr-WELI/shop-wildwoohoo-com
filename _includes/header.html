@@ -3,10 +3,11 @@
 
   - Announcement bar on top: the trust + launch-offer strip (honest, pre-launch
     register incentive, not fake scarcity). Driven from _data/site.yml.
-  - Logo is the cut-edge wordmark (the trademark wordmark with slot cuts on the
-    W + final o), per the brand rule "mark OR wordmark, never both".
+  - Brand: the ink chip + "WildWooHoo", the same header brand as
+    wildwoohoo.com (brand v5, 2 Dec 2026), plus a quiet "Shop" label.
+    The cut-edge wordmark it replaced stays in assets/img/ for print use.
   - Right actions: currency (AUD), the no-JS mobile disclosure menu, Cart soon.
-  - Below 560px the inline nav hides and the details/summary menu shows.
+  - Below 960px the inline nav hides and the details/summary menu shows.
 {%- endcomment -%}
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -21,8 +22,7 @@
 <header class="shop-header">
   <div class="shop-header-inner">
     <a href="{{ '/' | relative_url }}" class="shop-brand" aria-label="{{ site.data.site.brand.shop_name }} home">
-      <img class="shop-wordmark" src="{{ site.data.site.wordmark.image | relative_url }}" alt="" width="150" height="27">
-      <span class="shop-brand-sub">Shop</span>
+      <img src="{{ site.data.site.chip_ink.image | relative_url }}" alt="" width="34" height="34">{{ site.data.site.brand.name }}<span class="shop-brand-sub">Shop</span>
     </a>
 
     <nav class="shop-nav" aria-label="Shop navigation">

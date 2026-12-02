@@ -25,6 +25,14 @@ wordmark:
   image: /assets/img/wwh-wordmark.svg
   white: /assets/img/wwh-wordmark-white.svg
 
+# Ink chip for the header brand (brand v5, 2 Dec 2026): the same mark
+# wildwoohoo.com uses, so both sites carry one header.
+chip_ink:
+  image: /assets/img/wwh-chip-mark-ink-68.png
+
+# Cache-bust for css/tokens.css + css/shop.css. Bump on every CSS change.
+css_version: "20261202"
+
 # Top announcement bar (the trust + offer strip every real store has). HONEST:
 # the shop is pre-launch, so this is a genuine launch incentive tied to the
 # register-interest capture, NOT fake scarcity. WELI: confirm you will honour

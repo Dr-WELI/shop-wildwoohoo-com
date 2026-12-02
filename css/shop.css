@@ -1,1057 +1,554 @@
 /* =============================================================================
-   shop.css - shop.wildwoohoo.com local stylesheet.
+   shop.css - shop.wildwoohoo.com, the light look (brand v5).
 
-   Self-contained shop styling. Mirrors the main site's dark canvas +
-   sage-on-void aesthetic and the same typeface stack, but does NOT clone
-   the main site's complex effects layer (showreel, voxel hero, splash
-   lock, etc). The shop is a quieter surface. When the shop migrates to
-   Shopify (per Strategy-Hub-2026 SHOP-PRODUCTS-PIPELINE-PLAN.md), the
-   theme should re-derive from wwh-brand-tokens.css.
+   WELI 2026-11-20 (LIVE-TRUTH section 10): light, clear, soft, one precise
+   colour. WELI 2026-12-02: "shop is old desing also", so the shop moves onto
+   the same look as wildwoohoo.com. Every value comes from css/tokens.css,
+   a verbatim copy of wildwoohoo.com `_includes/css/tokens.css`; when that
+   file changes, copy it again and nothing here needs editing. Components
+   follow wildwoohoo.com `_includes/css/system.css` (header, buttons, rows,
+   form, footer), so a visitor crossing between the sites sees one studio.
 
-   KEPT DIVERGENCES from the main site (deliberate, recorded 2026-06-12):
-   - Visible inline nav above 560px: retail taxonomy must be visible.
-     Below 560px a no-JS details/summary disclosure menu takes over.
-   - No atmosphere layer: the shop is the quieter surface by charter.
-   - Syne headings: the brand kit's role table says Comfortaa. Flagged to
-     WELI 2026-06-12; do not convert without a before/after sign-off.
-   - Border-pill hero stamps: quieter than the main site's dark glass.
+   What this replaced (2 Dec 2026): the 4 Aug premium-light theme (warm
+   cream, gold links and buttons, a colour per catalogue: magenta, teal,
+   terracotta, forest, plum), the Syne / Inter / Instrument Serif fonts, the
+   tracked uppercase labels, the dark announcement bar and the chamfered
+   "cut" corners. The words did not change; only the look did.
 
-   Built 2026-06-08. Owner: WildWooHoo Studio.
+   Contrast (measured in tokens.css): ink on paper 12.4:1, ink-soft on paper
+   6.4:1 and on mist 5.9:1, cobalt on paper 6.0:1, white on cobalt 6.3:1.
    ========================================================================== */
 
-/* =============================================================================
-   PREMIUM LIGHT (2026-08-04, WELI) - the shop STAYS light + airy (Tesla-style
-   selling surface, WELI's 2026-06-14 ruling), lifted onto the current premium
-   brand: warm cream + ink, GOLD as the premium through-line (links, CTAs, key
-   numbers), with a colour-coded accent per category. Replaces the earlier cyan-
-   link + coral-CTA light theme (cyan reads cheap as text; coral was dropped on
-   the main site). This overrides the dark tokens from wwh-brand-tokens.css for
-   the shop only (shop.css loads after the tokens file, so these win).
-   ========================================================================== */
-:root {
-  --wwh-bg:           #FCFBF7;   /* warm paper-white page background */
-  --wwh-bg-soft:      #F5F2EA;   /* cream cards, footer, status, buy panel */
-  --wwh-surface:      #F5F2EA;
-  --wwh-surface-lift: #EDE8DB;
-  --wwh-text:         #1A1712;   /* warm near-black ink (pairs with gold) */
-  --wwh-text-mute:    #6B6459;   /* warm secondary text */
-  --wwh-text-faint:   #A69E90;   /* hints, disabled */
-  --wwh-divider:      #E7E1D3;   /* warm hairlines */
-  --wwh-moss:         #A98A2E;   /* decorative antique-gold (markers, combo nums) */
-  --wwh-sage-bright:  #9A6B00;   /* PREMIUM GOLD links/accent text (AA 4.7:1 on cream) */
-  --wwh-sage-light:   #FFFFFF;   /* light text that sits on dark fills */
-  --wwh-savanna:      #E3A81E;   /* PRIMARY CTA gold (ink text sits on it) */
-  --wwh-brand:        #E3A81E;
-  --wwh-cyan:         #7A5400;   /* deeper gold - link hover (darkens on hover) */
-  --wwh-cyan-bright:  #5DDFE6;   /* electric cyan from the main site; DARK surfaces only (announce bar) */
-  --wwh-yellow:       #B07F30;   /* bronze accent */
-  --wwh-magenta:      #C0328F;   /* magenta pop - section numbers only (AA on cream) */
-  --wwh-focus-ring:   #1C8A90;   /* teal focus ring (stays visible on cream) */
-  --wwh-cta-ink:      #1A1712;   /* ink text that sits on the gold CTA */
+/* ---- Reset + base ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 16px); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: 400 var(--fs-body)/1.65 var(--font);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+main { flex: 1 0 auto; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--cobalt); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+p { margin: 0 0 1em; }
+::selection { background: var(--cobalt-tint); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 
-/* =============================================================================
-   STOREFRONT HEADER + CUT AESTHETIC (2026-06-14, WELI: "shops I'd trust have
-   this sort of heading and something with discount; use the cut-edge wordmark
-   and apply the cut aesthetic; add a discrete near-white brand watermark").
-   ========================================================================== */
-/* The chip's slot-cut corner, reused across the shop (top-right + bottom-left) */
-:root {
-  --wwh-cut:    polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-  --wwh-cut-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+/* ---- Type --------------------------------------------------------------- */
+h1, h2, h3, h4, h5 { margin: 0 0 .5em; font-family: var(--font); color: var(--ink); }
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  font-variation-settings: "wdth" 108;
+  text-wrap: balance;
 }
+h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -.025em; }
+h2 { font-size: var(--fs-h2); line-height: 1.12; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; font-variation-settings: "wdth" 104; }
+h4 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+/* One typeface, one ink: the display word stays in the heading's own voice */
+h1 em, h2 em, h3 em { font-style: normal; color: inherit; }
+strong { font-weight: 600; color: var(--ink); }
 
-/* ---- Announcement bar (trust + honest launch offer) --------------------- */
+/* ---- Skip link ---------------------------------------------------------- */
+.skip-link {
+  position: absolute; left: -9999px; top: 12px; z-index: 1000;
+  background: var(--cobalt); color: #fff;
+  padding: 10px 14px; border-radius: 8px;
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
+
+/* ---- Announcement line (honest launch offer) ---------------------------- */
 .shop-announce {
-  display: flex; align-items: center; justify-content: center; gap: 18px;
-  padding: 9px 24px;
-  background: var(--wwh-text);
-  color: #FFFFFF;
-  font-size: 12px; letter-spacing: 0.06em; text-align: center;
-  box-shadow: inset 0 2px 0 var(--wwh-cyan-bright);   /* electric-cyan hairline at the very top - echoes the main site */
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 10px var(--gutter);
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--fs-label); line-height: 1.4; text-align: center;
+  text-decoration: none;
 }
-.shop-announce-msg { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(93,223,230,0.55); }
-.shop-announce:hover .shop-announce-msg { text-decoration-color: var(--wwh-cyan-bright); }
-.shop-announce-arrow { color: var(--wwh-cyan-bright); font-size: 17px; line-height: 1; }
+.shop-announce-msg { text-decoration: underline; text-decoration-color: var(--cobalt); text-underline-offset: .2em; }
+.shop-announce:hover .shop-announce-msg { text-decoration-thickness: 2px; }
+.shop-announce-arrow { color: var(--cobalt); font-size: 1.1rem; line-height: 1; }
 
-/* ---- Cut-edge wordmark logo + right-side actions ------------------------ */
-.shop-wordmark { height: 40px; width: auto; display: block; }
-.shop-brand-sub { align-self: center; }
-.shop-header-actions { display: flex; align-items: center; gap: 16px; }
-.shop-ccy { font-size: 13px; font-weight: 500; color: var(--wwh-text-mute); letter-spacing: 0.02em; }
+/* ---- Header (mirrors wildwoohoo.com .site-head) -------------------------- */
+.shop-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248, 249, 251, .86);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.shop-header-inner {
+  display: flex; align-items: center; gap: 28px;
+  width: min(100% - 2 * var(--gutter), var(--max));
+  min-height: var(--head-h);
+  margin-inline: auto;
+}
+.shop-brand {
+  display: flex; align-items: center; gap: 10px;
+  margin-right: auto;
+  color: var(--ink); text-decoration: none;
+  font: 600 1rem/1 var(--font); letter-spacing: .01em;
+}
+.shop-brand img { width: 34px; height: 34px; }
+.shop-brand-sub {
+  padding-left: 10px; margin-left: 2px;
+  border-left: 1px solid var(--line);
+  font-weight: 500; color: var(--ink-soft);
+}
 
-/* ---- Floating launch-offer button (bottom-left, like trusted stores) ---- */
+.shop-nav { display: flex; align-items: center; gap: 26px; font-size: var(--fs-small); }
+.shop-nav a { color: var(--ink-soft); text-decoration: none; padding: 6px 0; }
+.shop-nav a:hover, .shop-nav a[aria-current="page"] { color: var(--ink); }
+.shop-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--cobalt); }
+.shop-nav a.back-to-main::before { content: "\2190\00a0"; color: var(--ink-soft); }
+
+.shop-header-actions { display: flex; align-items: center; gap: 14px; }
+.shop-ccy { font-size: var(--fs-label); font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+.shop-cart {
+  display: inline-flex; align-items: center;
+  padding: 9px 16px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--white);
+  cursor: not-allowed;
+}
+.shop-cart-status { font-size: var(--fs-label); font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+
+/* Mobile disclosure menu (no JS: details/summary) */
+.shop-menu { display: none; position: relative; }
+.shop-menu summary {
+  list-style: none; cursor: pointer;
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 0 11px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: transparent;
+}
+.shop-menu summary::-webkit-details-marker { display: none; }
+.shop-menu summary span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.shop-menu[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.shop-menu[open] summary span:nth-child(2) { opacity: 0; }
+.shop-menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.shop-menu-panel {
+  position: absolute; right: 0; top: calc(100% + 12px);
+  min-width: 250px;
+  padding: 6px 20px 10px;
+  background: var(--white);
+  border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: var(--shadow-soft);
+}
+.shop-menu-panel a {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
+  font-size: 1.0625rem;
+}
+.shop-menu-panel a:last-child { border-bottom: 0; color: var(--cobalt); font-size: var(--fs-small); }
+.shop-menu-panel a:hover { color: var(--cobalt); }
+
+/* ---- Page rhythm --------------------------------------------------------- */
+.shop-hero, .shop-section, .shop-404 {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.shop-hero { padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); }
+.shop-section { padding: clamp(48px, 7vw, 88px) 0; }
+.shop-section + .shop-section { border-top: 1px solid var(--line); }
+.shop-hero + .shop-section { border-top: 1px solid var(--line); }
+
+/* Short sentence-case labels in the one colour (wildwoohoo.com .kicker) */
+.shop-hero-stamp, .shop-section-stamp {
+  display: block;
+  margin: 0 0 18px;
+  font: 600 var(--fs-label)/1.4 var(--font);
+  letter-spacing: 0;
+  color: var(--cobalt);
+}
+.stamp-num { color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- Hero ---------------------------------------------------------------- */
+.shop-hero h1 { max-width: 16ch; margin-bottom: 26px; }
+.shop-hero-lede {
+  max-width: 52ch;
+  margin: 0 0 30px;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.shop-hero-alt {
+  margin: -10px 0 24px;
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.shop-hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small); color: var(--ink-soft);
+}
+.shop-hero-meta strong { margin-right: 6px; }
+.shop-hero-meta a { font-weight: 500; }
+
+/* ---- Section head --------------------------------------------------------- */
+.shop-section-header {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.shop-section-header h2 { margin: 0; max-width: 22ch; }
+.shop-section-lede { max-width: 60ch; margin: -8px 0 32px; color: var(--ink-soft); }
+
+/* ---- Opening status ------------------------------------------------------- */
+.shop-status {
+  max-width: 780px;
+  padding: 22px 26px;
+  background: var(--mist);
+  border-radius: var(--r);
+  color: var(--ink-soft);
+}
+.shop-status > :last-child { margin-bottom: 0; }
+
+/* ---- Catalogue and product cards ----------------------------------------- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.cat-card {
+  display: flex; flex-direction: column;
+  min-height: 220px;
+  padding: 26px 26px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--ink-soft); text-decoration: none;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.cat-card:hover, .cat-card:focus-visible {
+  border-color: #C9D2E6;
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+.cat-card-stamp { margin-bottom: 14px; font-size: var(--fs-label); font-weight: 500; color: var(--ink-soft); }
+.cat-card h3 { margin: 0 0 10px; transition: color .2s; }
+.cat-card:hover h3 { color: var(--cobalt); }
+.cat-card p { margin: 0 0 auto; font-size: var(--fs-small); line-height: 1.6; }
+.cat-card-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  margin-top: 22px; padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-label); color: var(--ink-soft);
+}
+.cat-card-foot .ship { font-weight: 600; color: var(--ink); }
+.cat-card-foot .arrow { margin-left: auto; color: var(--cobalt); font-weight: 600; transition: transform .2s; }
+.cat-card:hover .cat-card-foot .arrow { transform: translateX(4px); }
+
+.related-card { min-height: 0; max-width: 520px; }
+.related-card .cat-card-foot { margin-top: 14px; padding-top: 0; border-top: 0; }
+
+/* Honest availability chip: states the real state only */
+.chip {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper);
+  font-size: .8125rem; font-weight: 500; line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---- What does not live here (linked rows, no boxes) --------------------- */
+.off-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px 32px;
+}
+.off-shop-card { padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.off-shop-card h4 { margin-bottom: 8px; }
+.off-shop-card p { margin: 0; }
+.off-shop-card a { font-weight: 600; }
+
+/* ---- Prose and questions ---------------------------------------------------- */
+.shop-prose { max-width: 68ch; color: var(--ink-soft); }
+.shop-prose p { margin: 0 0 1em; }
+.shop-prose h3 { margin: 1.5em 0 .45em; }
+.shop-prose ul { margin: 0 0 1.4em; padding: 0; list-style: none; }
+.shop-prose ul > li { position: relative; padding-left: 24px; margin-bottom: 10px; }
+.shop-prose ul > li::before {
+  content: ""; position: absolute; left: 0; top: .8em;
+  width: 12px; height: 2px; background: var(--cobalt);
+}
+.shop-prose details { border-bottom: 1px solid var(--line); }
+.shop-prose details:first-of-type { border-top: 1px solid var(--line); }
+.shop-prose summary {
+  position: relative; cursor: pointer; list-style: none;
+  padding: 18px 40px 18px 0;
+  font-weight: 600; color: var(--ink);
+}
+.shop-prose summary::-webkit-details-marker { display: none; }
+.shop-prose summary::after {
+  content: ""; position: absolute; right: 8px; top: 50%;
+  width: 10px; height: 10px;
+  border-right: 2px solid var(--cobalt); border-bottom: 2px solid var(--cobalt);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .2s;
+}
+.shop-prose details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.shop-prose details > p { padding-bottom: 6px; }
+.shop-prose summary:hover { color: var(--cobalt); }
+
+/* ---- Opening timeline (a real sequence) ----------------------------------- */
+.launch-timeline {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px;
+  list-style: none; margin: 0; padding: 0;
+}
+.launch-timeline li { padding-top: 18px; border-top: 1px solid var(--line); }
+.lt-num { font-weight: 600; font-size: var(--fs-label); color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.lt-window { margin-left: 10px; font-size: var(--fs-label); font-weight: 500; color: var(--ink-soft); }
+.launch-timeline h3 { margin: 10px 0 6px; font-size: 1.25rem; }
+.launch-timeline p { margin: 0; font-size: var(--fs-small); }
+
+/* ---- Register interest (wildwoohoo.com form fields) ----------------------- */
+.ri-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ri-card {
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.ri-card h3 { margin-bottom: 8px; }
+.ri-card > p { margin: 0 0 18px; font-size: var(--fs-small); }
+.ri-context { margin: 0 0 14px; font-size: var(--fs-small); }
+.ri-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; max-width: 540px; margin: 0; }
+.ri-input {
+  flex: 1 1 220px; min-width: 0;
+  padding: 13px 14px;
+  font: 400 1rem/1.4 var(--font); color: var(--ink);
+  background: var(--white);
+  border: 1px solid #8A93A3; border-radius: var(--r-control);
+}
+.ri-input::placeholder { color: #6B7280; }
+.ri-input:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-tint); }
+.ri-form .buy-btn { flex: 0 0 auto; }
+.ri-promise { margin: 14px 0 0; font-size: var(--fs-label); }
+.ri-fallback { margin: 6px 0 0; font-size: .8125rem; }
+
+/* ---- Buttons (wildwoohoo.com .btn and .btn-line) -------------------------- */
+.buy-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: 15px 22px;
+  background: var(--cobalt); color: #fff;
+  border: 1px solid var(--cobalt); border-radius: var(--r-control);
+  font: 600 1rem/1 var(--font);
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 8px 20px -14px rgba(51, 82, 217, .7);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.buy-btn:hover:not([disabled]) { background: var(--cobalt-press); border-color: var(--cobalt-press); color: #fff; transform: translateY(-1px); }
+.buy-btn[disabled] {
+  background: var(--white); color: var(--ink-soft);
+  border-color: var(--line);
+  box-shadow: none; cursor: not-allowed;
+}
+.buy-btn.ghost { background: transparent; color: var(--ink); border-color: currentColor; box-shadow: none; }
+.buy-btn.ghost:hover { background: var(--cobalt-tint); color: var(--ink); border-color: var(--ink); }
+
+/* ---- Buy panel ------------------------------------------------------------- */
+.buy-state {
+  max-width: 780px;
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-soft);
+}
+.buy-state-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
+.buy-state-price .amount { font: 600 2rem/1 var(--font); font-variation-settings: "wdth" 108; letter-spacing: -.02em; color: var(--ink); }
+.buy-state-price .note { font-size: var(--fs-label); }
+.buy-state-tax { margin: 0 0 18px; font-size: .8125rem; }
+.buy-action { min-height: 92px; }
+.buy-state-line { margin: 0 0 16px; font-size: var(--fs-small); }
+.buy-state-line.in { font-weight: 600; color: var(--ink); }
+.buy-state-fine { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .8125rem; }
+
+/* ---- Fact grids: trust strip, policy strip, book and product details ------ */
+dl.trust-strip, .policy-strip, .book-meta { display: grid; gap: 20px 32px; margin: 0; }
+dl.trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.policy-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+.book-meta { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 900px; }
+dl.trust-strip > div, .policy-strip > div, .book-meta > div { padding-top: 14px; border-top: 1px solid var(--line); }
+dl.trust-strip dt, .policy-strip dt, .book-meta dt { margin-bottom: 4px; font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+dl.trust-strip dd, .policy-strip dd, .book-meta dd { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); }
+.policy-strip p { margin: 0 0 8px; }
+
+/* ---- Book components -------------------------------------------------------- */
+.combo-contents { list-style: none; margin: 0; padding: 0; max-width: 820px; border-top: 1px solid var(--line); }
+.combo-contents li { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.combo-num { flex: none; width: 28px; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.combo-body h3 { margin: 0 0 6px; font-size: 1.1875rem; }
+.combo-body p { margin: 0; font-size: var(--fs-small); }
+.combo-soon { margin-left: 8px; font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+
+.ethics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; max-width: 940px; }
+.ethics-point { padding-top: 16px; border-top: 1px solid var(--line); }
+.ethics-point h4 { margin-bottom: 8px; }
+.ethics-point p { margin: 0; font-size: var(--fs-small); line-height: 1.6; }
+.icip-line { max-width: 780px; margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-label); }
+
+.book-code { font-size: var(--fs-small); }
+.book-code span {
+  padding: 2px 9px;
+  background: var(--mist); border: 1px solid var(--line); border-radius: 6px;
+  font-weight: 600; letter-spacing: .04em; color: var(--ink);
+}
+.companion-extras-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.companion-optional {
+  padding: 2px 10px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: var(--ink-soft);
+}
+.companion-note { font-size: var(--fs-label); }
+
+/* ---- Fine print ------------------------------------------------------------ */
+.shop-fineprint { max-width: 80ch; margin: 0; font-size: var(--fs-label); color: var(--ink-soft); }
+.safety-note { max-width: 720px; }
+
+/* ---- 404 --------------------------------------------------------------------- */
+.shop-404 { padding: clamp(80px, 12vw, 150px) 0; }
+.shop-404 h1 { margin-bottom: 14px; }
+.shop-404-lede { max-width: 52ch; margin-bottom: 32px; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); }
+.shop-404-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.shop-404-actions a {
+  display: inline-flex; align-items: center;
+  padding: 14px 22px;
+  border: 1px solid currentColor; border-radius: var(--r-control);
+  color: var(--ink); text-decoration: none;
+  font: 600 .9375rem/1 var(--font);
+  transition: background .2s;
+}
+.shop-404-actions a:first-child { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.shop-404-actions a:hover { background: var(--cobalt-tint); }
+.shop-404-actions a:first-child:hover { background: var(--cobalt-press); }
+
+/* ---- Footer (mirrors wildwoohoo.com .foot) --------------------------------- */
+.shop-footer {
+  margin-top: auto;
+  padding: clamp(48px, 6vw, 72px) var(--gutter) 88px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+.shop-footer-inner, .shop-footer-ack, .shop-footer-bottom { max-width: var(--max); margin-inline: auto; }
+.shop-footer-inner {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px var(--gap);
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.shop-footer-brand { display: inline-block; font: 600 1.4rem/1.1 var(--font); color: var(--ink); text-decoration: none; }
+.shop-footer-tag { margin: 16px 0 0; max-width: 40ch; }
+.shop-footer-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.shop-footer-menu h5 { margin: 0 0 4px; font: 600 var(--fs-label)/1.4 var(--font); letter-spacing: 0; color: var(--cobalt); }
+.shop-footer-menu a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.shop-footer-menu a:hover { text-decoration: underline; }
+.shop-footer-ack { margin-top: 28px; margin-bottom: 28px; font-size: .8125rem; line-height: 1.65; }
+.shop-footer-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+}
+.shop-footer-bottom a { color: var(--ink); text-decoration: none; }
+.shop-footer-bottom a:hover { text-decoration: underline; }
+.shop-footer-legal { display: inline-flex; flex-wrap: wrap; gap: 8px 20px; }
+
+/* ---- Launch-offer button (bottom-left) ------------------------------------- */
 .shop-offer-float {
   position: fixed; left: 20px; bottom: 20px; z-index: 90;
-  padding: 12px 20px;
-  background: var(--wwh-savanna); color: var(--wwh-cta-ink);
-  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
-  clip-path: var(--wwh-cut-sm);
-  box-shadow: 0 6px 20px rgba(26,23,18,0.16);
+  padding: 13px 18px;
+  background: var(--cobalt); color: #fff;
+  border-radius: var(--r-control);
+  font: 600 var(--fs-label)/1 var(--font);
+  text-decoration: none;
+  box-shadow: 0 12px 28px -14px rgba(42, 49, 64, .55);
+  transition: background .2s, transform .2s;
 }
-.shop-offer-float:hover { background: #C8901A; }
-@media (max-width: 560px) { .shop-offer-float { left: 12px; bottom: 12px; font-size: 12px; padding: 10px 16px; } }
+.shop-offer-float:hover { background: var(--cobalt-press); color: #fff; transform: translateY(-1px); }
 
-/* ---- Cut-corner aesthetic on filled cards + buttons (fill contrast carries
-   the chamfer; left-border accents like .shop-status are left square) ------ */
-.cat-card, .ri-card { border-radius: 0; clip-path: var(--wwh-cut); }
-.buy-btn, .chip { border-radius: 0; clip-path: var(--wwh-cut-sm); }
-
-/* ---- Discrete logo (chip) watermarks, scattered down the page ----------- */
-/* The brand mark (the chip creature) ghosted faintly several times through the
-   page - "almost white", brand texture. Alternates side per section; content
-   is z-lifted above. */
+/* ---- The chip mark, ghosted faintly through the page (WELI 2026-06-14) ---- */
 .shop-hero, .shop-section { position: relative; }
 .shop-hero > *, .shop-section > * { position: relative; z-index: 1; }
 .shop-hero::before, .shop-section::before {
   content: "";
   position: absolute; z-index: 0;
-  width: 180px; height: 180px;
-  background: url("/assets/img/wwh-chip-mark.png") no-repeat center / contain;
-  opacity: 0.05;            /* a ghost: almost white on white */
+  width: 170px; height: 170px;
+  background: url("/assets/img/wwh-chip-mark-ink.png") no-repeat center / contain;
+  opacity: .02;
   pointer-events: none;
 }
-.shop-hero::before { right: 3%; top: 22%; width: 230px; height: 230px; }
-.shop-section:nth-of-type(odd)::before  { right: 3%;  top: 26%; transform: rotate(6deg); }
-.shop-section:nth-of-type(even)::before { left: 3%;   top: 30%; transform: rotate(-7deg); width: 150px; height: 150px; }
-@media (max-width: 700px) {
-  .shop-hero::before, .shop-section::before { width: 130px; height: 130px; opacity: 0.05; }
-  .shop-hero::before { width: 150px; height: 150px; }
+.shop-hero::before { right: 0; top: 24%; width: 220px; height: 220px; }
+.shop-section:nth-of-type(odd)::before { right: 0; top: 24%; transform: rotate(6deg); }
+.shop-section:nth-of-type(even)::before { left: 0; top: 28%; transform: rotate(-7deg); width: 140px; height: 140px; }
+
+/* ---- Responsive ------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .shop-header-inner { gap: 22px; }
+  .shop-nav { gap: 18px; }
 }
-
-/* ---- Reset + base ------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-img, svg { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
-ul { list-style: none; padding: 0; margin: 0; }
-::selection { background: rgba(93,223,230,0.30); color: var(--wwh-text); }   /* cyan text-selection detail */
-
-body {
-  background: var(--wwh-bg);
-  color: var(--wwh-text);
-  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main { flex: 1 0 auto; }
-
-/* ---- Type scale --------------------------------------------------------- */
-h1, h2, h3, h4 {
-  font-family: 'Syne', 'Helvetica Neue', sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.5em;
-  color: var(--wwh-text);
-}
-
-h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; }
-h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
-h3 { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; }
-h4 { font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
-
-em { font-family: 'Instrument Serif', 'Libre Baskerville', Georgia, serif; font-style: italic; font-weight: 400; }
-strong { font-weight: 600; }
-
-/* ---- Header ------------------------------------------------------------- */
-.shop-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(252, 251, 247, 0.85);   /* warm cream tint (matches --wwh-bg) */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--wwh-divider);
-}
-
-.shop-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 12px 24px;
-  gap: 24px;
-}
-
-.shop-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--wwh-text);
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.01em;
-}
-
-.shop-brand-chip-img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: block;
-}
-
-.shop-brand-text { display: inline-flex; align-items: baseline; gap: 6px; }
-.shop-brand-sub {
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-}
-
-.shop-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  font-size: 14px;
-}
-
-.shop-nav a {
-  color: var(--wwh-text-mute);
-  font-weight: 500;
-  transition: color 160ms ease;
-}
-
-.shop-nav a:hover, .shop-nav a:focus { color: var(--wwh-cyan); }
-
-.shop-nav a.back-to-main::before { content: "←  "; color: var(--wwh-moss); }
-
-.shop-cart {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: 1px solid var(--wwh-divider);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--wwh-text-mute);
-  background: transparent;
-  cursor: not-allowed;
-}
-
-.shop-cart-status {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--wwh-text-faint);
-}
-
-/* ---- Mobile disclosure menu (no JS: details/summary, shown below 560px) -- */
-.shop-menu { display: none; position: relative; }
-
-.shop-menu summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.shop-menu summary::-webkit-details-marker { display: none; }
-
-.shop-menu summary span {
-  display: block;
-  height: 1.5px;
-  width: 18px;
-  background: var(--wwh-text);
-}
-.shop-menu summary span:nth-child(2) { width: 22px; }
-.shop-menu summary span:nth-child(3) { width: 14px; }
-
-.shop-menu-panel {
-  position: absolute;
-  right: -8px;
-  top: calc(100% + 10px);
-  min-width: 220px;
-  background: rgba(252, 251, 247, 0.97);   /* warm cream tint (matches --wwh-bg) */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 8px;
-  padding: 8px 0;
-}
-
-.shop-menu-panel a {
-  display: block;
-  padding: 10px 18px;
-  font-size: 15px;
-  color: var(--wwh-text-mute);
-}
-
-.shop-menu-panel a:hover { color: var(--wwh-text); }
-
-/* ---- Hero --------------------------------------------------------------- */
-.shop-hero {
-  padding: clamp(48px, 10vw, 120px) 24px clamp(48px, 8vw, 96px);
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.shop-hero-stamp {
-  display: inline-block;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-bottom: 18px;
-  padding: 4px 12px;
-  border: 1px solid var(--wwh-divider);
-  border-radius: 999px;
-}
-
-.shop-hero h1 { margin-bottom: 20px; }
-.shop-hero h1 em { color: var(--wwh-sage-bright); }
-
-.shop-hero-lede {
-  font-size: clamp(18px, 2vw, 22px);
-  color: var(--wwh-text);
-  max-width: 720px;
-  margin: 0 0 32px;
-  line-height: 1.5;
-}
-
-.shop-hero-meta {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--wwh-text-mute);
-}
-
-.shop-hero-meta strong { color: var(--wwh-text); font-weight: 600; }
-
-/* Quiet jump row (anchors inside the hero meta strip, e.g. /policies/) */
-.shop-hero-meta a { color: var(--wwh-sage-bright); }
-.shop-hero-meta a:hover { color: var(--wwh-cyan); }
-
-/* ---- Section common ----------------------------------------------------- */
-.shop-section {
-  padding: clamp(56px, 8vw, 96px) 24px;
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.shop-section + .shop-section { border-top: 1px solid var(--wwh-divider); }
-
-.shop-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 36px;
-}
-
-.shop-section-stamp {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-}
-
-/* magenta only to break the green a bit - do not extend */
-.stamp-num { color: var(--wwh-magenta); font-weight: 700; }
-
-.shop-section-lede {
-  color: var(--wwh-text-mute);
-  max-width: 720px;
-  margin: 0 0 28px;
-  font-size: 15px;
-}
-
-/* ---- Category grid ------------------------------------------------------ */
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.cat-card {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 8px;
-  transition: transform 200ms ease, border-color 200ms ease;
-  color: var(--wwh-text);
-  min-height: 220px;
-}
-
-.cat-card:hover, .cat-card:focus {
-  transform: translateY(-2px);
-  border-color: var(--wwh-moss);
-}
-
-.cat-card-stamp {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-bottom: 16px;
-}
-
-.cat-card h3 { margin: 0 0 12px; color: var(--wwh-text); }
-
-.cat-card p {
-  font-size: 15px;
-  color: var(--wwh-text-mute);
-  margin: 0 0 auto;
-  line-height: 1.55;
-}
-
-.cat-card-foot {
-  margin-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 13px;
-  color: var(--wwh-text-mute);
-}
-
-.cat-card-foot .ship { color: var(--wwh-sage-bright); }
-.cat-card-foot .arrow { color: var(--wwh-text-mute); transition: transform 200ms ease; }
-.cat-card:hover .cat-card-foot .arrow { transform: translateX(4px); color: var(--cat); }
-
-/* =============================================================================
-   CATEGORY COLOUR-CODING (2026-08-04) - one premium accent per catalogue, set
-   via data-cat on the card (and on the category page's main wrapper). The gold
-   stays the site-wide premium through-line; --cat is the coding layer only:
-   a top accent tab, the stamp colour, hover border + arrow. All AA on cream.
-   ========================================================================== */
-.cat-card { --cat: var(--wwh-moss); box-shadow: inset 0 3px 0 var(--cat), 0 1px 2px rgba(26,23,18,0.05); }
-[data-cat="childrens-books"] { --cat: #C0328F; }  /* magenta - play */
-[data-cat="educational"]     { --cat: #1C8A90; }  /* teal - knowledge */
-[data-cat="prints"]          { --cat: #B34E24; }  /* terracotta - art */
-[data-cat="tools"]           { --cat: #2F6B45; }  /* forest - utility */
-[data-cat="wear"]            { --cat: #6B4FA8; }  /* plum - wear */
-.cat-card .cat-card-stamp { color: var(--cat); }
-.cat-card:hover, .cat-card:focus {
-  transform: translateY(-3px);
-  border-color: var(--cat);
-  box-shadow: inset 0 3px 0 var(--cat), 0 12px 30px rgba(26,23,18,0.11);
-}
-/* Category-page hero picks up the same accent when the wrapper carries data-cat */
-.shop-hero[data-cat] .shop-hero-stamp { color: var(--cat); border-color: var(--cat); }
-.shop-hero[data-cat] h1 em { color: var(--cat); }
-[data-cat] .stamp-num,
-[data-cat] .cat-page-accent { color: var(--cat); }
-
-/* Honest availability chip on product cards (states the real state only) */
-.chip {
-  display: inline-block;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border: 1px solid var(--wwh-divider);
-  border-radius: 999px;
-  padding: 2px 10px;
-  color: var(--wwh-sage-bright);
-}
-
-/* ---- Status / off-shop pointers ----------------------------------------- */
-.shop-status {
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-left: 3px solid var(--wwh-savanna);
-  padding: 20px 24px;
-  border-radius: 6px;
-  font-size: 15px;
-  color: var(--wwh-text);
-  max-width: 760px;
-}
-
-.shop-status strong { color: var(--wwh-sage-bright); font-weight: 600; }
-.shop-status a { color: var(--wwh-sage-bright); border-bottom: 1px solid currentColor; }
-.shop-status a:hover { color: var(--wwh-cyan); }
-
-.off-shop-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.off-shop-card {
-  padding: 22px;
-  background: transparent;
-  border: 1px dashed var(--wwh-divider);
-  border-radius: 6px;
-  color: var(--wwh-text-mute);
-  font-size: 14px;
-}
-
-.off-shop-card h4 {
-  font-family: 'Syne', sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  color: var(--wwh-text);
-}
-
-.off-shop-card a { color: var(--wwh-sage-bright); border-bottom: 1px solid transparent; }
-.off-shop-card a:hover { border-bottom-color: var(--wwh-sage-bright); }
-
-/* ---- Body copy / page content ------------------------------------------- */
-.shop-prose {
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--wwh-text);
-}
-
-.shop-prose p { margin: 0 0 18px; }
-.shop-prose ul { margin: 0 0 24px; padding-left: 20px; list-style: disc; }
-.shop-prose li { margin-bottom: 8px; color: var(--wwh-text); }
-.shop-prose li::marker { color: var(--wwh-moss); }
-.shop-prose a { color: var(--wwh-sage-bright); border-bottom: 1px solid currentColor; }
-.shop-prose a:hover { color: var(--wwh-cyan); }
-
-/* ---- Footer ------------------------------------------------------------- */
-.shop-footer {
-  background: var(--wwh-bg-soft);
-  border-top: 1px solid var(--wwh-divider);
-  padding: 56px 24px 32px;
-  margin-top: auto;
-}
-
-.shop-footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
-}
-
-.shop-footer-brand {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  color: var(--wwh-text);
-  display: inline-block;
-  margin-bottom: 12px;
-}
-
-.shop-footer-tag {
-  color: var(--wwh-text-mute);
-  font-size: 14px;
-  max-width: 320px;
-  line-height: 1.55;
-}
-
-.shop-footer-tag a { color: var(--wwh-sage-bright); }
-
-.shop-footer-menu h5 {
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--wwh-text);
-  margin: 0 0 14px;
-}
-
-.shop-footer-menu a {
-  display: block;
-  font-size: 14px;
-  color: var(--wwh-text-mute);
-  padding: 4px 0;
-  transition: color 160ms ease;
-}
-
-.shop-footer-menu a:hover { color: var(--wwh-cyan); }
-
-.shop-footer-bottom {
-  max-width: 1280px;
-  margin: 40px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--wwh-divider);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--wwh-text-mute);
-}
-
-.shop-footer-bottom a { color: var(--wwh-text-mute); }
-.shop-footer-bottom a:hover { color: var(--wwh-text); }
-
-.shop-footer-legal { display: inline-flex; gap: 16px; flex-wrap: wrap; }
-
-/* ---- Acknowledgement of Country ----------------------------------------- */
-.shop-footer-ack {
-  max-width: 1280px;
-  margin: 32px auto 0;
-  font-size: 13px;
-  color: var(--wwh-text-mute);
-  line-height: 1.55;
-  font-style: italic;
-}
-
-/* ---- 404 page ----------------------------------------------------------- */
-.shop-404 {
-  padding: clamp(80px, 14vw, 160px) 24px;
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.shop-404 h1 {
-  font-size: clamp(48px, 8vw, 88px);
-  margin-bottom: 8px;
-}
-
-.shop-404 h1 em { color: var(--wwh-sage-bright); }   /* gold through-line (was bronze) */
-
-.shop-404-lede { font-size: 18px; color: var(--wwh-text-mute); margin-bottom: 32px; }
-
-.shop-404-actions a {
-  display: inline-block;
-  padding: 12px 20px;
-  margin-right: 12px;
-  margin-bottom: 12px;
-  border: 1px solid var(--wwh-divider);
-  border-radius: 999px;
-  color: var(--wwh-text);
-  font-size: 14px;
-  transition: border-color 200ms ease, color 200ms ease;
-}
-
-.shop-404-actions a:hover {
-  border-color: var(--wwh-sage-bright);
-  color: var(--wwh-sage-bright);
-}
-
-/* =============================================================================
-   CONVERSION + TRUST COMPONENTS
-   Landing timeline, register-interest hooks, trust strip, policy strip and
-   the children's safety note. All on the existing 14 tokens; no card chrome
-   beyond what the include needs.
-   ========================================================================== */
-
-/* ---- Launch timeline (landing opening plan) ------------------------------ */
-.launch-timeline {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.launch-timeline li { border-top: 1px solid var(--wwh-divider); padding-top: 16px; }
-
-/* magenta only to break the green a bit - do not extend */
-.lt-num {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  color: var(--wwh-magenta);
-}
-
-.lt-window {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-left: 8px;
-}
-
-.launch-timeline h3 { font-size: 18px; margin: 10px 0 6px; }
-.launch-timeline p { font-size: 14px; color: var(--wwh-text-mute); margin: 0; }
-
-/* ---- Register interest (landing band + category foot) -------------------- */
-.ri-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-/* No hover lift: the card is not a link */
-.ri-card {
-  padding: 28px;
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 8px;
-}
-
-.ri-card h3 { margin-bottom: 8px; }
-.ri-card > p { font-size: 14px; color: var(--wwh-text-mute); margin: 0 0 18px; }
-
-.ri-context { font-size: 14px; color: var(--wwh-text-mute); margin: 0 0 14px; }
-.ri-promise { margin: 12px 0 0; font-size: 13px; color: var(--wwh-text-mute); }
-.ri-fallback { margin: 6px 0 0; font-size: 12px; color: var(--wwh-text-mute); }
-.ri-fallback a { color: var(--wwh-sage-bright); }
-
-/* SHP-007: Buttondown email form */
-.ri-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 0; max-width: 520px; }
-.ri-input {
-  flex: 1 1 220px; min-width: 0;
-  font: inherit; font-size: 15px; line-height: 1.2;
-  padding: 12px 14px;
-  color: var(--wwh-text); background: #fff;
-  border: 1px solid var(--wwh-moss);
-  border-radius: 0; clip-path: var(--wwh-cut-sm);
-}
-.ri-input::placeholder { color: var(--wwh-text-mute); }
-.ri-input:focus { outline: none; border-color: var(--wwh-sage-bright); }
-.ri-form .buy-btn { flex: 0 0 auto; }
-
-/* ---- Trust strip (landing identity row; book-meta register) -------------- */
-dl.trust-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px 28px;
-  margin: 0;
-}
-
-dl.trust-strip > div { border-top: 1px solid var(--wwh-divider); padding-top: 12px; }
-
-dl.trust-strip dt {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-bottom: 4px;
-}
-
-dl.trust-strip dd { margin: 0; font-size: 14px; color: var(--wwh-text); }
-.trust-strip a { color: var(--wwh-sage-bright); }
-
-/* ---- Policy strip (foot of every product + book page) -------------------- */
-.policy-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px 28px;
-  margin: 0;
-  max-width: 860px;
-}
-
-.policy-strip > div { border-top: 1px solid var(--wwh-divider); padding-top: 12px; }
-
-.policy-strip dt {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-bottom: 4px;
-}
-
-.policy-strip dd { margin: 0; }
-.policy-strip p { font-size: 13px; color: var(--wwh-text-mute); margin: 0 0 8px; }
-.policy-strip a { color: var(--wwh-sage-bright); }
-
-/* ---- Children's safety note ---------------------------------------------- */
-.safety-note { max-width: 720px; }
-
-/* ---- Responsive --------------------------------------------------------- */
-@media (max-width: 860px) {
-  .shop-nav { gap: 14px; font-size: 13px; }
-  .shop-cart { padding: 6px 10px; }
-  .shop-cart-status { font-size: 10px; }
-  .shop-brand-sub { display: none; }
-  .shop-footer-inner { grid-template-columns: 1fr 1fr; }
-  dl.trust-strip { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 700px) {
-  .launch-timeline { grid-template-columns: 1fr; }
-  .ri-grid { grid-template-columns: 1fr; }
-  .policy-strip { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 560px) {
-  .shop-header-inner { padding: 10px 16px; gap: 12px; }
+@media (max-width: 960px) {
   .shop-nav { display: none; }
   .shop-menu { display: block; }
-  .shop-hero { padding-left: 16px; padding-right: 16px; }
-  .shop-section { padding-left: 16px; padding-right: 16px; }
-  .shop-footer-inner { grid-template-columns: 1fr; gap: 28px; }
-  .shop-footer-bottom { flex-direction: column; align-items: flex-start; }
+  dl.trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shop-footer-inner > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .launch-timeline, .ri-grid, .policy-strip { grid-template-columns: 1fr; }
+  .shop-hero::before, .shop-section::before { width: 120px; height: 120px; }
+}
+@media (max-width: 560px) {
+  .shop-header-inner { gap: 12px; }
+  .shop-brand-sub { display: none; }
+  .shop-ccy { display: none; }
+  .shop-cart { padding: 8px 12px; }
+  .shop-footer-inner { grid-template-columns: 1fr 1fr; }
+  .shop-footer-bottom { flex-direction: column; }
   dl.trust-strip { grid-template-columns: 1fr; }
+  .shop-announce { gap: 10px; font-size: .8125rem; }
+  .shop-offer-float { left: 12px; bottom: 12px; padding: 11px 14px; font-size: .8125rem; }
 }
 
-/* ---- Focus rings (accessibility) ---------------------------------------- */
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--wwh-focus-ring);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Explicit ring where higher-specificity hover/focus rules used to kill it */
-.cat-card:focus-visible,
-.shop-nav a:focus-visible,
-.shop-menu summary:focus-visible {
-  outline: 2px solid var(--wwh-focus-ring);
-  outline-offset: 3px;
-}
-
-/* ---- Skip-to-content link (keyboard accessibility) ---------------------- */
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: 16px;
-  z-index: 1000;
-  padding: 10px 16px;
-  background: var(--wwh-bg);
-  color: var(--wwh-text);
-  border: 2px solid var(--wwh-focus-ring);
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: top 160ms ease;
-}
-
-.skip-link:focus {
-  top: 12px;
-}
-
-/* ---- Active nav state (aria-current=page) ------------------------------- */
-.shop-nav a[aria-current="page"] {
-  color: var(--wwh-text);
-  position: relative;
-}
-
-.shop-nav a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 1px;
-  background: var(--wwh-sage-bright);
-}
-
-/* ---- Reduced motion (respect user preference) --------------------------- */
+/* ---- Reduced motion ----------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
   html { scroll-behavior: auto; }
-  .cat-card:hover, .cat-card:focus { transform: none; }
-  .cat-card:hover .cat-card-foot .arrow { transform: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .cat-card:hover, .cat-card:focus-visible, .buy-btn:hover:not([disabled]) { transform: none; }
 }
 
-/* ---- Print styles (graceful when someone prints a category page) -------- */
+/* ---- Print -------------------------------------------------------------------- */
 @media print {
   body { background: #fff; color: #000; }
-  .shop-header, .shop-footer, .shop-cart { display: none; }
+  .shop-header, .shop-footer, .shop-cart, .shop-announce, .shop-offer-float { display: none; }
   .shop-menu, .register-interest, .buy-btn, .skip-link { display: none; }
-  main { padding: 0; }
+  .shop-hero::before, .shop-section::before { display: none; }
   a { color: #000; text-decoration: underline; }
   .shop-prose a[href^="http"]::after,
   .policy-strip a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; }
-  .shop-status, .off-shop-card { border-color: #000; background: transparent; }
-  .buy-state, .combo-contents li, .ethics-point { border-color: #000; background: transparent; }
+  .shop-status, .buy-state, .cat-card, .ri-card { border: 1px solid #000; background: transparent; box-shadow: none; }
   .buy-state, .book-meta, .ethics-grid, .policy-strip { page-break-inside: avoid; }
 }
-
-/* =============================================================================
-   BOOK PRODUCT COMPONENTS
-   Used by the book layout (_layouts/book.html) and its includes. Built on the
-   same tokens + section rhythm as the rest of the shop. Production-ethics
-   discipline is baked in: the buy-state has no scarcity counter and no urgency
-   timer by design (see _includes/buy-state.html).
-   ========================================================================== */
-
-/* ---- Shared fine print (safety note, category trust line) --------------- */
-.shop-fineprint { font-size: 13px; color: var(--wwh-text-mute); }
-
-/* ---- Book hero: Portuguese alt title ------------------------------------ */
-.shop-hero-alt {
-  font-family: 'Instrument Serif', 'Libre Baskerville', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(20px, 2.4vw, 28px);
-  color: var(--wwh-text-mute);
-  margin: -8px 0 26px;
-}
-
-/* ---- Buy state ---------------------------------------------------------- */
-.buy-state {
-  max-width: 760px;
-  padding: 28px;
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-left: 3px solid var(--wwh-savanna);
-  border-radius: 8px;
-}
-
-/* Tax line directly under the price (wording from _data/policies.yml) */
-.buy-state-tax { font-size: 12px; color: var(--wwh-text-mute); margin: -6px 0 16px; }
-
-/* Fixed geometry: availability states swap without layout shift */
-.buy-action { min-height: 92px; }
-
-.buy-state-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-.buy-state-price .amount {
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 28px;
-  color: var(--wwh-text);
-}
-.buy-state-price .note { font-size: 13px; color: var(--wwh-text-mute); }
-
-.buy-state-line { font-size: 15px; margin: 0 0 18px; color: var(--wwh-text); }
-.buy-state-line.in { color: var(--wwh-sage-bright); }
-
-.buy-btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  background: var(--wwh-savanna);
-  color: var(--wwh-cta-ink);
-  border: 1px solid var(--wwh-savanna);
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-.buy-btn:hover:not([disabled]) { background: #C8901A; border-color: #C8901A; transform: translateY(-1px); }
-.buy-btn[disabled] {
-  background: transparent;
-  color: var(--wwh-text-faint);
-  border-color: var(--wwh-divider);
-  cursor: not-allowed;
-}
-.buy-btn.ghost { background: transparent; color: var(--wwh-text); border-color: var(--wwh-moss); }
-.buy-btn.ghost:hover { border-color: var(--wwh-sage-bright); color: var(--wwh-sage-bright); }
-
-.buy-state-fine { margin: 16px 0 0; font-size: 12px; color: var(--wwh-text-mute); font-style: italic; }
-
-/* ---- Book spec grid ----------------------------------------------------- */
-.book-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 18px 28px;
-  margin: 0;
-  max-width: 860px;
-}
-.book-meta > div { border-top: 1px solid var(--wwh-divider); padding-top: 12px; }
-.book-meta dt {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-bottom: 4px;
-}
-.book-meta dd { margin: 0; font-size: 15px; color: var(--wwh-text); }
-
-/* ---- Combo contents (booklets in a slipcase) ---------------------------- */
-.combo-contents {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-  max-width: 820px;
-}
-.combo-contents li {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  padding: 20px;
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 8px;
-}
-.combo-num {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 20px;
-  color: var(--wwh-moss);
-  line-height: 1;
-  flex: none;
-  width: 28px;
-}
-.combo-body h3 { margin: 0 0 6px; font-size: 18px; }
-.combo-body h3 a { color: var(--wwh-sage-bright); border-bottom: 1px solid transparent; }
-.combo-body h3 a:hover { border-bottom-color: var(--wwh-sage-bright); }
-.combo-body p { margin: 0; font-size: 14px; color: var(--wwh-text-mute); }
-.combo-soon {
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  margin-left: 6px;
-}
-
-/* ---- Ethics + ICIP transparency ----------------------------------------- */
-.ethics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  max-width: 920px;
-}
-.ethics-point { padding: 20px; border: 1px dashed var(--wwh-divider); border-radius: 8px; }
-.ethics-point h4 {
-  font-family: 'Syne', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--wwh-sage-bright);
-  margin-bottom: 8px;
-}
-.ethics-point p { margin: 0; font-size: 14px; color: var(--wwh-text-mute); line-height: 1.55; }
-
-.icip-line {
-  max-width: 760px;
-  margin: 28px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--wwh-divider);
-  font-size: 13px;
-  font-style: italic;
-  color: var(--wwh-text-mute);
-}
-
-/* ---- Companion code chip ------------------------------------------------ */
-.book-code { font-size: 14px; color: var(--wwh-text-mute); }
-.book-code span {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--wwh-sage-bright);
-  background: var(--wwh-bg-soft);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 4px;
-  padding: 2px 8px;
-}
-
-/* ---- Companion: optional adult pack ------------------------------------- */
-.companion-extras-head {
-  margin-top: 32px;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.companion-optional {
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--wwh-text-mute);
-  border: 1px solid var(--wwh-divider);
-  border-radius: 999px;
-  padding: 2px 10px;
-}
-.companion-note { font-size: 13px; color: var(--wwh-text-mute); font-style: italic; }
