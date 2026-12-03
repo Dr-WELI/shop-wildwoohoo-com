@@ -10,7 +10,7 @@ fallback_mid: "with the subject"
 hooks:
   educational:
     label: "Tell me when the classroom kit opens"
-    context: "Kangaroo Time classroom kit, opening Q3 2026."
+    context: "Kangaroo Time classroom kit, opening date to be confirmed."
     subject: "Register interest: Kangaroo Time classroom kit"
     body: "Year level: \nCurriculum: "
   childrens-books:
@@ -20,12 +20,12 @@ hooks:
     body: ""
   wear:
     label: "Tell me when the first tee ships"
-    context: "Wear baseline, opening Q4 2026."
+    context: "Wear baseline, opening date to be confirmed."
     subject: "Register interest: Wear"
     body: ""
   prints:
     label: "Tell me when prints open"
-    context: "Prints baseline, opening Q4 2026."
+    context: "Prints baseline, opening date to be confirmed."
     subject: "Register interest: Prints"
     body: ""
   tools:
